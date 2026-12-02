@@ -1,4 +1,5 @@
 # clone-tabnews-ai
+
 Implementação do TabNews para o curso.dev utilizando agentes de IA.
 
 Página em construção com Next.js 16, App Router, JavaScript e CSS.

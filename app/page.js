@@ -21,7 +21,9 @@ async function ContentTotal() {
   }
 
   return total !== null ? (
-    <><strong>{total}</strong> conteúdos publicados no TabNews</>
+    <>
+      <strong>{total}</strong> conteúdos publicados no TabNews
+    </>
   ) : (
     "Não foi possível carregar o total de conteúdos agora."
   );
@@ -34,9 +36,9 @@ export default function Home() {
       <p className="status">Em construção</p>
       <h1>TabNews</h1>
       <p className="description">
-        estamos nesse exato momento reconstruindo o TabNews, um lugar na internet
-        para quem trabalha com tecnologia e precisa consumir conteúdos com valor
-        concreto
+        estamos nesse exato momento reconstruindo o TabNews, um lugar na
+        internet para quem trabalha com tecnologia e precisa consumir conteúdos
+        com valor concreto
       </p>
       <p className="total" aria-live="polite">
         <Suspense fallback="Carregando total de conteúdos…">

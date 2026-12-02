@@ -10,7 +10,11 @@ export default function Confetti() {
   const [complete, setComplete] = useState(false);
 
   useEffect(() => {
-    if (complete || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (
+      complete ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
 
     const resize = () =>
       setSize({ width: window.innerWidth, height: window.innerHeight });
