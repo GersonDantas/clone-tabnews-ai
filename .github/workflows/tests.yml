@@ -33,5 +33,8 @@ jobs:
         env:
           HUSKY: "0"
 
+      - name: Start PostgreSQL
+        run: docker compose -f infra/compose.yaml --env-file .env.development up -d --wait
+
       - name: Run build and tests
         run: npm test

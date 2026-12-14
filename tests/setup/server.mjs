@@ -1,10 +1,41 @@
 import { spawn } from "node:child_process";
+import fs from "node:fs";
 import net from "node:net";
 import path from "node:path";
 
 const HOST = "127.0.0.1";
 const STARTUP_TIMEOUT_MS = 15000;
 const SHUTDOWN_TIMEOUT_MS = 5000;
+
+function loadEnvFile(filePath) {
+  if (!fs.existsSync(filePath)) {
+    return {};
+  }
+
+  const content = fs.readFileSync(filePath, "utf8");
+  const env = {};
+
+  for (const line of content.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) {
+      continue;
+    }
+
+    const separatorIndex = trimmed.indexOf("=");
+    if (separatorIndex === -1) {
+      continue;
+    }
+
+    const key = trimmed.slice(0, separatorIndex).trim();
+    const value = trimmed
+      .slice(separatorIndex + 1)
+      .trim()
+      .replace(/^(['"])(.*)\1$/, "$2");
+    env[key] = value;
+  }
+
+  return env;
+}
 
 function getAvailablePort() {
   return new Promise((resolve, reject) => {
@@ -82,13 +113,14 @@ async function stopServer(child) {
 export default async function setup(project) {
   const port = await getAvailablePort();
   const nextBin = path.resolve("node_modules/next/dist/bin/next");
+  const envFromFile = loadEnvFile(path.resolve(".env.development"));
   let stderr = "";
 
   const serverProcess = spawn(
     process.execPath,
     [nextBin, "start", "-H", HOST, "-p", String(port)],
     {
-      env: { ...process.env, NODE_ENV: "production" },
+      env: { ...envFromFile, ...process.env, NODE_ENV: "production" },
       stdio: ["ignore", "pipe", "pipe"],
     },
   );

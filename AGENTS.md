@@ -8,6 +8,7 @@ O **clone-tabnews-ai** tem como objetivo implementar o TabNews para acompanhar o
 - Consulte os arquivos existentes antes de assumir que uma funcionalidade já existe.
 - Consulte a documentação correspondente às versões utilizadas antes de depender de APIs ou convenções específicas.
 - Valide as alterações com os comandos disponíveis no projeto, conforme o escopo da mudança.
+- Toda rota deve ter um teste E2E que acesse o servidor e o banco de dados reais (sem mockar servidor ou banco).
 - Mantenha neste arquivo apenas contexto duradouro e orientações gerais; registre o estado atual e detalhes de implementação na documentação apropriada.
 
 <!-- BEGIN:nextjs-agent-rules -->
