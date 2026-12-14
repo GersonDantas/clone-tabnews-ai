@@ -10,10 +10,14 @@
     "lint": "eslint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "services:up": "docker compose -f infra/compose.yaml --env-file .env.development up -d",
+    "services:stop": "docker compose -f infra/compose.yaml stop",
+    "services:down": "docker compose -f infra/compose.yaml down",
     "prepare": "husky"
   },
   "dependencies": {
     "next": "16.4.6",
+    "pg": "^8.23.1",
     "react": "19.3.1",
     "react-confetti": "^6.4.0",
     "react-dom": "19.3.1"
@@ -22,6 +26,7 @@
     "node": ">=20.9.0"
   },
   "devDependencies": {
+    "@vitest/eslint-plugin": "^1.6.28",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.0",
     "eslint-config-prettier": "^10.1.9",
